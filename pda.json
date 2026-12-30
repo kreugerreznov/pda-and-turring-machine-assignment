@@ -1,0 +1,11 @@
+{
+  "start": "READ1",
+  "nodes": {
+    "READ1": {"type": "READ", "next": {"a": "PUSH a", "b": "POP1", "Δ": "POP2"}},
+    "PUSH a": {"type": "PUSH", "symbol": "a", "next": "READ1"},
+    "POP1": {"type": "POP", "next": {"a": "READ2", "b": "REJECT", "Δ": "REJECT"}},
+    "READ2": {"type": "READ", "next": {"a": "REJECT", "b": "POP1", "Δ": "POP2"}},
+    "POP2": {"type": "POP", "next": {"a": "REJECT", "b": "REJECT", "Δ": "ACCEPT"}}
+  },
+  "test_string": "aaabbb"
+}

@@ -1,0 +1,40 @@
+{
+  "start_state": "1",
+  "halt_states": ["8"],
+  "transitions": {
+    "1": {
+      "a": {"write": "Δ", "move": "R", "next_state": "2"},
+      "b": {"write": "Δ", "move": "R", "next_state": "5"},
+      "Δ": {"write": "Δ", "move": "R", "next_state": "8"}
+    },
+    "2": {
+      "a": {"write": "a", "move": "R", "next_state": "2"},
+      "b": {"write": "b", "move": "R", "next_state": "2"},
+      "Δ": {"write": "Δ", "move": "L", "next_state": "3"}
+    },
+    "3": {
+      "a": {"write": "Δ", "move": "L", "next_state": "4"},
+      "Δ": {"write": "Δ", "move": "R", "next_state": "8"}
+    },
+    "4": {
+      "a": {"write": "a", "move": "L", "next_state": "4"},
+      "b": {"write": "b", "move": "L", "next_state": "4"},
+      "Δ": {"write": "Δ", "move": "R", "next_state": "1"}
+    },
+    "5": {
+      "a": {"write": "a", "move": "R", "next_state": "5"},
+      "b": {"write": "b", "move": "R", "next_state": "5"},
+      "Δ": {"write": "Δ", "move": "L", "next_state": "6"}
+    },
+    "6": {
+      "b": {"write": "Δ", "move": "L", "next_state": "7"},
+      "Δ": {"write": "Δ", "move": "R", "next_state": "8"}
+    },
+    "7": {
+      "a": {"write": "a", "move": "L", "next_state": "7"},
+      "b": {"write": "b", "move": "L", "next_state": "7"},
+      "Δ": {"write": "Δ", "move": "R", "next_state": "1"}
+    }
+  },
+  "test_string": "abbabba"
+}

@@ -1,0 +1,13 @@
+{
+  "start": "READ1",
+  "nodes": {
+    "READ1": {"type": "READ", "next": {"a": ["PUSH a", "READ2"], "b": ["PUSH b", "READ2"]}},
+    "PUSH a": {"type": "PUSH", "symbol": "a", "next": "READ1"},
+    "PUSH b": {"type": "PUSH", "symbol": "b", "next": "READ1"},
+    "READ2": {"type": "READ", "next": {"a": "POP1", "b": "POP2", "Δ": "POP3"}},
+    "POP1": {"type": "POP", "next": {"a": "READ2"}},
+    "POP2": {"type": "POP", "next": {"b": "READ2"}},
+    "POP3": {"type": "POP", "next": {"Δ": "ACCEPT"}}
+  },
+  "test_string": "abbba"
+}
